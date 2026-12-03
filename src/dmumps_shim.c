@@ -10,27 +10,19 @@
  * every platform including Windows (a DLL exports only what it declares, so
  * the old R_FindSymbol route failed there).
  *
- * Two generations of rmumps are supported; ./configure picks one by looking at
- * the installed headers and defines the matching macro:
+ * rmumps (>= 5.9.1-1) installs <rmumps/rmumps_api.h>. Its entry points are
+ * named after the DMUMPS_STRUC_C layout they were built for
+ * (RMUMPS_DMUMPS_ABI: 2 = MUMPS 5.9.1), so this build can only bind to an
+ * rmumps that serves the layout it was compiled against; a mismatch is R's
+ * clean "function ... not provided by package 'rmumps'" error at load time
+ * instead of memory corruption. The "safe" entry point never longjmps: an R
+ * error or user interrupt raised while MUMPS runs comes back as a return code
+ * plus a message, and the MUMPS instance is poisoned (INFO(1) = -99999), which
+ * Uno sees as a failed factorization and turns into an error status.
+ * uno_solve() then reports the interrupt as USER_INTERRUPTION and the message
+ * as a warning.
  *
- *   UNO_RMUMPS_API  -- rmumps >= 5.2.1-44 installs <rmumps/rmumps_api.h>. The
- *     entry points are named after the DMUMPS_STRUC_C layout they were built
- *     for (RMUMPS_DMUMPS_ABI: 1 = MUMPS 5.2.1, 2 = MUMPS 5.9.1), so this build
- *     can only bind to an rmumps that serves the layout it was compiled
- *     against; a mismatch is R's clean "function ... not provided by package
- *     'rmumps'" error at load time instead of memory corruption. The "safe"
- *     entry point never longjmps: an R error or user interrupt raised while
- *     MUMPS runs comes back as a return code plus a message, and the MUMPS
- *     instance is poisoned (INFO(1) = -99999), which Uno sees as a failed
- *     factorization and turns into an error status. uno_solve() then reports
- *     the interrupt as USER_INTERRUPTION and the message as a warning.
- *
- *   (neither macro) -- rmumps <= 5.2.1-43: the legacy "dmumps_c" callable and
- *     the MUMPS 5.2.1 layout of the top-level dmumps_c.h. rmumps >= 5.9.1-1
- *     keeps serving this name through a generated adapter, so a Uno binary
- *     built this way keeps working after an rmumps upgrade.
- *
- *   UNO_R_NO_MUMPS  -- built with R_UNO_NO_MUMPS=1: no MUMPS, HiGHS presets only.
+ * UNO_R_NO_MUMPS (built with R_UNO_NO_MUMPS=1): no MUMPS, HiGHS presets only.
  *
  * Binding happens in .onLoad (uno_dmumps_shim_load) and never lazily inside a
  * MUMPS call, because R_GetCCallable raises an R error (longjmp) when the name
@@ -51,7 +43,7 @@ void uno_dmumps_shim_reset(void) {}
 int uno_dmumps_shim_take_interrupt(void) { return 0; }
 const char* uno_dmumps_shim_last_message(void) { return ""; }
 
-#elif defined(UNO_RMUMPS_API)
+#else
 
 #include <rmumps/rmumps_api.h>   /* LinkingTo: rmumps; brings dmumps_c.h of the same layout */
 
@@ -102,33 +94,6 @@ void MUMPS_CALL dmumps_c(DMUMPS_STRUC_C *id) {
         strncpy(last_message, msg, sizeof last_message - 1);
         last_message[sizeof last_message - 1] = '\0';
     }
-}
-
-#else  /* legacy rmumps <= 5.2.1-43 */
-
-#include <dmumps_c.h>   /* LinkingTo: rmumps -- DMUMPS_STRUC_C (MUMPS 5.2.1), MUMPS_CALL */
-
-typedef void (*dmumps_c_fn)(DMUMPS_STRUC_C *);
-static dmumps_c_fn p_dmumps_c = NULL;
-
-int uno_dmumps_shim_load(void) {
-    if (p_dmumps_c == NULL) {
-        /* R error if rmumps is not loaded or is older than 5.2.1-43 */
-        p_dmumps_c = (dmumps_c_fn) R_GetCCallable("rmumps", "dmumps_c");
-    }
-    return UNO_DMUMPS_SHIM_LEGACY;
-}
-int uno_dmumps_shim_abi(void) { return 1; }
-const char* uno_dmumps_shim_mumps_version(void) { return MUMPS_VERSION; }
-void uno_dmumps_shim_reset(void) {}
-int uno_dmumps_shim_take_interrupt(void) { return 0; }
-const char* uno_dmumps_shim_last_message(void) { return ""; }
-
-void MUMPS_CALL dmumps_c(DMUMPS_STRUC_C *dmumps_par) {
-    if (p_dmumps_c == NULL) {
-        p_dmumps_c = (dmumps_c_fn) R_GetCCallable("rmumps", "dmumps_c");
-    }
-    p_dmumps_c(dmumps_par);
 }
 
 #endif

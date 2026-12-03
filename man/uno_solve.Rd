@@ -119,6 +119,6 @@ Solve a nonlinear program with Uno
   afterwards. Uno resets `SIGINT` to the default action after the first
   Ctrl-C, so a second Ctrl-C before the solve returns terminates the R
   process. An interrupt that arrives inside a MUMPS factorization is caught
-  by \pkg{rmumps} (version 5.2.1-44 or later) and reported the same way.
+  by \pkg{rmumps} and reported the same way.
 }
 

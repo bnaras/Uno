@@ -18,24 +18,19 @@ if test -z "${R_HOME}"; then
     exit 1
 fi
 
-# Locate the MUMPS C API headers of the 'rmumps' package (mirrors ./configure,
-# which documents the two supported rmumps generations). build_uno.sh compiles
-# Uno's MUMPSSolver.cpp against them (header-only; NO MUMPS library is linked).
-# Skip with R_UNO_NO_MUMPS=1 (HiGHS only).
+# Locate the MUMPS C API headers of the 'rmumps' package (>= 5.9.1-1; mirrors
+# ./configure). build_uno.sh compiles Uno's MUMPSSolver.cpp against them
+# (header-only; NO MUMPS library is linked). Skip with R_UNO_NO_MUMPS=1 (HiGHS only).
 RUNO_MUMPS_CPPFLAGS="-DUNO_R_NO_MUMPS"
 if test -z "${R_UNO_NO_MUMPS}"; then
     RMUMPS_INC=`"${R_HOME}/bin/Rscript" -e 'cat(system.file("include", package="rmumps"))'`
     if test -n "${RMUMPS_INC}" && test -f "${RMUMPS_INC}/rmumps/rmumps_api.h"; then
         export MUMPS_R_INCLUDE_DIRS="${RMUMPS_INC}/rmumps"
-        RUNO_MUMPS_CPPFLAGS="-DUNO_RMUMPS_API"
-        echo "MUMPS headers (rmumps, versioned C interface): ${MUMPS_R_INCLUDE_DIRS}"
-    elif test -n "${RMUMPS_INC}" && test -f "${RMUMPS_INC}/dmumps_c.h"; then
-        export MUMPS_R_INCLUDE_DIRS="${RMUMPS_INC}"
         RUNO_MUMPS_CPPFLAGS=""
-        echo "MUMPS headers (rmumps, legacy dmumps_c): ${MUMPS_R_INCLUDE_DIRS}"
+        echo "MUMPS headers (rmumps, versioned C interface): ${MUMPS_R_INCLUDE_DIRS}"
     else
-        echo "rmumps headers not found (looked in '${RMUMPS_INC}')."
-        echo "Install 'rmumps' (>= 5.2.1-43), or set R_UNO_NO_MUMPS=1 to build without MUMPS."
+        echo "<rmumps/rmumps_api.h> not found (looked in '${RMUMPS_INC}')."
+        echo "Install 'rmumps' (>= 5.9.1-1), or set R_UNO_NO_MUMPS=1 to build without MUMPS."
         exit 1
     fi
 fi

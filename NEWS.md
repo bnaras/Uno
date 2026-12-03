@@ -1,3 +1,29 @@
+# Uno 2.9.3-1
+
+* Updated the bundled Uno C++ solver from 2.9.2 to upstream release 2.9.3:
+  more robust interior-point and SQP methods (dynamic bound relaxation, an
+  IPOPT-style watchdog in the line search), iterative refinement with an
+  adaptive pivoting tolerance in MUMPS, and automatic condensation of Newton
+  systems. The C API is unchanged, except that bounds of magnitude 1e20 or
+  more now count as infinite. The new option `dump_kkt_path` names a
+  directory to which the KKT systems are written in MatrixMarket format;
+  nothing is written unless it is set. The R patch set was rebased onto
+  v2.9.3.
+
+* `rmumps` (>= 5.9.1-1) is now required. MUMPS 5.9.1 is always reached
+  through its versioned C interface; the binding to the legacy `dmumps_c`
+  entry point of `rmumps` 5.2.1-43 is removed.
+
+* `Authors@R` now credits everyone in the credits of Uno's README. Sven Leyffer,
+  Oscar Dowson, Alasdair Gray, Ping He, Marcel Jacobse, Arnav Kapoor, Rujia
+  Liu, Stefano Lovato and Silvio Traversaro are added as contributors. Alexis
+  Montoison, who develops and maintains Uno's interfaces, is now an author.
+
+* Build: Uno's CMake no longer looks for optional system libraries (HSL, BQPD,
+  SPRAL, METIS, AMPL, a system HiGHS or MUMPS). The package links none of
+  them, so a stray copy on the build machine left unresolved symbols in the
+  package library.
+
 # Uno 2.9.2-2
 
 * HiGHS is no longer bundled. The SQP presets reach HiGHS at run time through

@@ -29,14 +29,23 @@ Authors:
 \itemize{
   \item Balasubramanian Narasimhan \email{naras@stanford.edu} (R package: R/, src/uno_binding.cpp, src/dmumps_shim.c, build scripts) [copyright holder]
   \item Charlie Vanaret (Bundled Uno C++ solver (inst/uno, MIT); designed and implemented Uno) [copyright holder]
+  \item Alexis Montoison (Uno interfaces, including the C API (inst/uno/interfaces/C) the R binding calls; MA86 interface; KKT system dumper) [copyright holder]
 }
 
 Other contributors:
 \itemize{
-  \item Alexis Montoison (Uno C API (inst/uno/interfaces/C) and Fortran interface, MA86 interface) [contributor, copyright holder]
+  \item Sven Leyffer (Co-developed the Uno unification framework (Vanaret and Leyffer 2026)) [contributor]
+  \item Oscar Dowson (Uno contributor) [contributor]
   \item Joris Gillis (Uno dynamic loader (inst/uno/uno/tools/DynamicLoader.*)) [contributor, copyright holder]
+  \item Alasdair Gray (Uno contributor) [contributor]
+  \item Ping He (Uno contributor) [contributor]
+  \item Marcel Jacobse (Uno contributor) [contributor]
+  \item Arnav Kapoor (Uno contributor) [contributor]
   \item David Kiessling (Uno funnel globalization method (inst/uno/uno/ingredients/glob/switching/funnel_methods)) [contributor, copyright holder]
-  \item Manuel Schaich (Uno MA27 interface (inst/uno/uno/ingredients/subproblem_solvers/MA27); compiled only when HSL is found) [contributor, copyright holder]
+  \item Rujia Liu (Uno contributor) [contributor]
+  \item Stefano Lovato (Uno C API, logger stream, options and status reporting) [contributor]
+  \item Manuel Schaich (Uno MA27 interface (inst/uno/uno/ingredients/subproblem_solvers/MA27); not compiled in this package) [contributor, copyright holder]
+  \item Silvio Traversaro (Uno contributor) [contributor]
 }
 
 }

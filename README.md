@@ -39,10 +39,8 @@ the package builds the underlying Uno from source. HiGHS comes from the
 `highs` dependency (version 1.15.1-2 or later, which exports HiGHS' C
 API to other packages) and MUMPS from the `rmumps` dependency, so
 there is no separate HiGHS or MUMPS installation and nothing of either
-is compiled here. A source build binds to the `rmumps` installed at
-the time: `rmumps` 5.2.1-44 or later through its versioned C interface
-(`rmumps` 5.9.1-1 brings MUMPS 5.9.1), `rmumps` 5.2.1-43 through the
-legacy `dmumps_c` entry point.
+is compiled here. MUMPS 5.9.1 is reached through the versioned C
+interface of `rmumps` 5.9.1-1 or later.
 
 ## Quick example
 

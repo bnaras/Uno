@@ -1,4 +1,4 @@
 [submodule "src/uno"]
 	path = inst/uno
 	url = https://github.com/bnaras/Uno_source.git
-	branch = r-pkg-2.9.2
+	branch = r-pkg-2.9.3

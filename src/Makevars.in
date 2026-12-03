@@ -1,8 +1,8 @@
 CXX_STD = CXX17
 
-# Uno C API headers live under <unolib>/include/uno/. The MUMPS flag selects
-# how src/dmumps_shim.c binds to rmumps (-DUNO_RMUMPS_API, empty for the legacy
-# dmumps_c, or -DUNO_R_NO_MUMPS); set by ./configure.
+# Uno C API headers live under <unolib>/include/uno/. The MUMPS flag is
+# -DUNO_R_NO_MUMPS for a build without MUMPS (R_UNO_NO_MUMPS=1), else empty:
+# src/dmumps_shim.c then binds to rmumps' <rmumps/rmumps_api.h>. Set by ./configure.
 PKG_CPPFLAGS = -I@RUNO_LIB_DIR@/include @RUNO_MUMPS_CPPFLAGS@
 
 # Link the Uno static archive; its BLAS/LAPACK/Fortran-runtime externals are

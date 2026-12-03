@@ -12,8 +12,7 @@ extern "C" {
 
 /* How this build reaches MUMPS (the value uno_dmumps_shim_load() returns). */
 #define UNO_DMUMPS_SHIM_NONE   0  /* built with R_UNO_NO_MUMPS: no MUMPS at all   */
-#define UNO_DMUMPS_SHIM_LEGACY 1  /* rmumps <= 5.2.1-43: legacy "dmumps_c" name   */
-#define UNO_DMUMPS_SHIM_API    2  /* rmumps >= 5.2.1-44: <rmumps/rmumps_api.h>    */
+#define UNO_DMUMPS_SHIM_API    2  /* rmumps >= 5.9.1-1: <rmumps/rmumps_api.h>     */
 
 /* Resolve rmumps' entry points. Called from .onLoad (through cpp11::safe), so
  * an rmumps that lacks the entry points this build was compiled for is a clean
@@ -21,8 +20,8 @@ extern "C" {
  * longjmp. Returns one of the UNO_DMUMPS_SHIM_* values. */
 int uno_dmumps_shim_load(void);
 
-/* The DMUMPS_STRUC_C layout number this build was compiled against (1 = MUMPS
- * 5.2.1, 2 = MUMPS 5.9.1; 0 without MUMPS). */
+/* The DMUMPS_STRUC_C layout number this build was compiled against (2 = MUMPS
+ * 5.9.1; 0 without MUMPS). */
 int uno_dmumps_shim_abi(void);
 
 /* The MUMPS version string reached at run time, or NULL without MUMPS. */

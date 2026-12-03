@@ -22,7 +22,7 @@
 #' Returns the version string of the Uno C++ library this package is built
 #' against.
 #'
-#' @return A character scalar, e.g. \code{"2.9.2"}.
+#' @return A character scalar, e.g. \code{"2.9.3"}.
 #' @examples
 #' uno_version()
 #' @name uno_version

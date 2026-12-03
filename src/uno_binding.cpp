@@ -556,14 +556,13 @@ cpp11::list uno_solve_impl(int n, cpp11::doubles lb, cpp11::doubles ub, std::str
 // Bind to rmumps' MUMPS entry points; called from .onLoad. Goes through
 // cpp11::safe because the shim's loader may raise an R error (longjmp) when the
 // installed rmumps lacks the entry points this build was compiled against.
-// Returns list(mode = "none"|"legacy"|"api", abi = <layout number>,
+// Returns list(mode = "none"|"api", abi = <layout number>,
 // mumps_version = <string or "">).
 [[cpp11::register]]
 cpp11::list uno_rmumps_load() {
   using namespace cpp11::literals;
   const int mode = cpp11::safe[uno_dmumps_shim_load]();
-  const char* mode_name = (mode == UNO_DMUMPS_SHIM_API) ? "api"
-                        : (mode == UNO_DMUMPS_SHIM_LEGACY) ? "legacy" : "none";
+  const char* mode_name = (mode == UNO_DMUMPS_SHIM_API) ? "api" : "none";
   const char* version = uno_dmumps_shim_mumps_version();
   return cpp11::writable::list({
       "mode"_nm = std::string(mode_name),

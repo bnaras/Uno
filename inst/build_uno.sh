@@ -165,10 +165,10 @@ echo "BLAS_LIBRARIES (to Uno's CMake):   '${UNO_BLAS_LIBRARIES}'"
 echo "LAPACK_LIBRARIES (to Uno's CMake): '${UNO_LAPACK_LIBRARIES}'"
 
 # USE_OPENMP: ON by default since Uno 2.7.5. Uno's own sources use no OpenMP;
-# the option only adds find_package(OpenMP REQUIRED) for a system MUMPS (not
-# this build: MUMPS comes from rmumps, MUMPS_VIA_R) or for a SPRAL found on
-# the machine. The R build is sequential (no OpenMP in R's toolchain on macOS,
-# and CRAN limits installs to two cores), so keep it off.
+# the option only adds find_package(OpenMP REQUIRED) for a system MUMPS or a
+# SPRAL, neither of which this build looks for (see below). The R build is
+# sequential (no OpenMP in R's toolchain on macOS, and CRAN limits installs to
+# two cores), so keep it off.
 #
 # FORTRAN_MANGLING_UNDERSCORE: Uno's CMake otherwise compiles and links a
 # Fortran probe just to learn how BLAS/LAPACK symbols are spelled. Nothing in
@@ -178,6 +178,13 @@ echo "LAPACK_LIBRARIES (to Uno's CMake): '${UNO_LAPACK_LIBRARIES}'"
 # platform R supports. Assuming it keeps the build independent of a working
 # Fortran link step (GitHub's macos-26 image of 2026-10 pairs Command Line
 # Tools 27's SDK with an older Xcode linker, and gfortran cannot link there).
+#
+# Optional system libraries: Uno's CMake looks for HSL (MA27/MA57/MA86), BQPD,
+# SPRAL, METIS, AMPL, a system HiGHS and a system MUMPS on the build machine and
+# compiles the matching backends when it finds them. This package links none of
+# them (Makevars links only libuno.a and R's BLAS/LAPACK), so a stray copy on the
+# build machine would leave unresolved symbols in the package library. A cache
+# value of IGNORE makes find_library skip the search and the if() false.
 CMAKE_OPTS="
     -DCMAKE_BUILD_TYPE=Release
     -DBUILD_STATIC_LIBS:bool=ON
@@ -185,6 +192,9 @@ CMAKE_OPTS="
     -DENABLE_TESTS:bool=OFF
     -DUSE_OPENMP:bool=OFF
     -DFORTRAN_MANGLING_UNDERSCORE:bool=ON
+    -DHSL=IGNORE -DMA57=IGNORE -DMA27=IGNORE -DMA86=IGNORE -DBQPD=IGNORE
+    -DSPRAL=IGNORE -DMETIS=IGNORE -DAMPLSOLVER=IGNORE -DHIGHS=IGNORE
+    -DCMAKE_DISABLE_FIND_PACKAGE_MUMPS:bool=ON
     -DBLAS_LIBRARIES=\"${UNO_BLAS_LIBRARIES}\"
     -DLAPACK_LIBRARIES=\"${UNO_LAPACK_LIBRARIES}\"
     -DCMAKE_POSITION_INDEPENDENT_CODE:bool=ON

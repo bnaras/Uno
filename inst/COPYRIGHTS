@@ -33,8 +33,12 @@ bundled is copyleft.
        binding calls; compiled into the package library.
        inst/uno/interfaces/Fortran/uno_c.f90, uno_fortran.f90 -- installed
        by Uno's CMake as public headers; not compiled.
-       inst/uno/uno/ingredients/subproblem_solvers/MA86/ -- compiled only
-       when an HSL library is found (see "Conditional components").
+       inst/uno/uno/ingredients/subproblem_solvers/MA86/ -- not compiled
+       (see "Conditional components").
+
+     Charlie Vanaret and Alexis Montoison
+       inst/uno/uno/ingredients/subproblem_solvers/KKTSystemDumper.cpp,
+       KKTSystemDumper.hpp -- compiled into the package library.
 
      Joris Gillis, Alexis Montoison and Charlie Vanaret
        inst/uno/uno/tools/DynamicLoader.cpp, DynamicLoader.hpp -- compiled
@@ -48,13 +52,14 @@ bundled is copyleft.
 
      Manuel Schaich (MA27Solver.hpp), Manuel Schaich and Charlie Vanaret
      (MA27Solver.cpp)
-       inst/uno/uno/ingredients/subproblem_solvers/MA27/ -- compiled only
-       when an HSL or MA27 library is found on the build machine.
+       inst/uno/uno/ingredients/subproblem_solvers/MA27/ -- not compiled
+       (see "Conditional components").
 
-   Conditional components. Uno's CMake compiles its MA27, MA57 and MA86 (HSL)
-   and BQPD interfaces only if the corresponding library is found on the
-   build machine. None of those libraries is bundled or required; on a
-   machine without them the files are not compiled.
+   Conditional components. Uno's CMake compiles its MA27, MA57 and MA86 (HSL),
+   BQPD and SPRAL interfaces only if the corresponding library is found on
+   the build machine. This package's build does not look for them
+   (inst/build_uno.sh), so those files are never compiled here, and none of
+   those libraries is bundled or required.
 
    Not shipped. Uno's documentation (docs/, mkdocs.yml), its test suite
    (unotest/), the AMPL, Python, Julia and R interfaces, the C and Fortran
@@ -68,11 +73,17 @@ bundled is copyleft.
    (Balasubramanian Narasimhan) and carry Uno's license so that the tree stays
    uniform; they are not upstream.
 
-   Acknowledgments, not copyright holders: Sven Leyffer co-developed the
-   unification framework Uno implements (Vanaret and Leyffer, 2026,
-   Mathematical Programming Computation, doi:10.1007/s12532-026-00310-9) and
-   appears on no source file; some default parameter values are noted in the
-   sources as taken from IPOPT and MadNLP (values only, no code).
+   Contributors, not copyright holders. Uno's README ("Credits") credits Sven
+   Leyffer with co-developing the unification framework Uno implements
+   (Vanaret and Leyffer, 2026, Mathematical Programming Computation,
+   doi:10.1007/s12532-026-00310-9), and lists as contributors Oscar Dowson,
+   Joris Gillis, Alasdair Gray, Ping He, Marcel Jacobse, Arnav Kapoor, David
+   Kiessling, Rujia Liu, Stefano Lovato, Manuel Schaich and Silvio Traversaro.
+   All are in Authors@R. Those not named above hold no copyright statement in
+   a shipped file.
+
+   Acknowledgments: some default parameter values are noted in the sources as
+   taken from IPOPT and MadNLP (values only, no code).
 
 
 Components NOT bundled

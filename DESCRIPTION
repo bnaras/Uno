@@ -1,22 +1,40 @@
 Package: Uno
 Type: Package
 Title: R Interface to the 'Uno' Nonlinear Optimization Solver
-Version: 2.9.2-2
-Date: 2026-11-04
+Version: 2.9.3-1
+Date: 2026-12-02
 Authors@R: c(
     person("Balasubramanian", "Narasimhan", role = c("aut", "cre", "cph"),
            email = "naras@stanford.edu",
            comment = "R package: R/, src/uno_binding.cpp, src/dmumps_shim.c, build scripts"),
     person("Charlie", "Vanaret", role = c("aut", "cph"),
            comment = "Bundled Uno C++ solver (inst/uno, MIT); designed and implemented Uno"),
-    person("Alexis", "Montoison", role = c("ctb", "cph"),
-           comment = "Uno C API (inst/uno/interfaces/C) and Fortran interface, MA86 interface"),
+    person("Alexis", "Montoison", role = c("aut", "cph"),
+           comment = "Uno interfaces, including the C API (inst/uno/interfaces/C) the R binding calls; MA86 interface; KKT system dumper"),
+    person("Sven", "Leyffer", role = "ctb",
+           comment = "Co-developed the Uno unification framework (Vanaret and Leyffer 2026)"),
+    person("Oscar", "Dowson", role = "ctb",
+           comment = "Uno contributor"),
     person("Joris", "Gillis", role = c("ctb", "cph"),
            comment = "Uno dynamic loader (inst/uno/uno/tools/DynamicLoader.*)"),
+    person("Alasdair", "Gray", role = "ctb",
+           comment = "Uno contributor"),
+    person("Ping", "He", role = "ctb",
+           comment = "Uno contributor"),
+    person("Marcel", "Jacobse", role = "ctb",
+           comment = "Uno contributor"),
+    person("Arnav", "Kapoor", role = "ctb",
+           comment = "Uno contributor"),
     person("David", "Kiessling", role = c("ctb", "cph"),
            comment = "Uno funnel globalization method (inst/uno/uno/ingredients/glob/switching/funnel_methods)"),
+    person("Rujia", "Liu", role = "ctb",
+           comment = "Uno contributor"),
+    person("Stefano", "Lovato", role = "ctb",
+           comment = "Uno C API, logger stream, options and status reporting"),
     person("Manuel", "Schaich", role = c("ctb", "cph"),
-           comment = "Uno MA27 interface (inst/uno/uno/ingredients/subproblem_solvers/MA27); compiled only when HSL is found"))
+           comment = "Uno MA27 interface (inst/uno/uno/ingredients/subproblem_solvers/MA27); not compiled in this package"),
+    person("Silvio", "Traversaro", role = "ctb",
+           comment = "Uno contributor"))
 Description: Bindings to 'Uno' (Unifying Nonlinear Optimization), a C++ solver
     for smooth nonlinearly constrained optimization. 'Uno' unifies Lagrange-Newton
     methods, including sequential quadratic programming and interior-point
@@ -31,7 +49,7 @@ Copyright: file inst/COPYRIGHTS
 URL: https://bnaras.github.io/Uno/, https://github.com/bnaras/Uno
 BugReports: https://github.com/bnaras/Uno/issues
 SystemRequirements: CMake (>= 3.16), C++17, GNU make
-Imports: highs (>= 1.15.1-2), rmumps (>= 5.2.1-43)
+Imports: highs (>= 1.15.1-2), rmumps (>= 5.9.1-1)
 LinkingTo: cpp11, highs, rmumps
 Suggests: cpp11, tinytest, knitr, rmarkdown
 VignetteBuilder: knitr

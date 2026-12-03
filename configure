@@ -14,16 +14,12 @@ if test -z "${R_HOME}"; then
     exit 1
 fi
 
-# Locate the MUMPS C API headers of the 'rmumps' package. build_uno.sh compiles
-# Uno's MUMPSSolver.cpp against them (header-only; NO MUMPS library is linked):
-# the dmumps_c entry point is bound at load time by src/dmumps_shim.c to the
-# C-callables rmumps registers. Two generations of rmumps are supported:
-#   * rmumps >= 5.2.1-44 installs <rmumps/rmumps_api.h> (-DUNO_RMUMPS_API): the
-#     shim uses the entry points named after the DMUMPS_STRUC_C layout it was
-#     compiled against (RMUMPS_DMUMPS_ABI), so a layout mismatch is a clean
-#     load-time error; rmumps 5.9.1-1 brings MUMPS 5.9.1 this way;
-#   * rmumps <= 5.2.1-43 has only the top-level dmumps_c.h: the legacy "dmumps_c"
-#     callable and the MUMPS 5.2.1 layout.
+# Locate the MUMPS C API headers of the 'rmumps' package (>= 5.9.1-1, MUMPS
+# 5.9.1). build_uno.sh compiles Uno's MUMPSSolver.cpp against them (header-only;
+# NO MUMPS library is linked): the dmumps_c entry point is bound at load time by
+# src/dmumps_shim.c to the versioned C-callables of <rmumps/rmumps_api.h>, named
+# after the DMUMPS_STRUC_C layout the shim was compiled against
+# (RMUMPS_DMUMPS_ABI), so a layout mismatch is a clean load-time error.
 # This enables the interior-point ("ipopt") preset. Skip with R_UNO_NO_MUMPS=1
 # (filtersqp/HiGHS only; -DUNO_R_NO_MUMPS tells the shim).
 RUNO_MUMPS_CPPFLAGS="-DUNO_R_NO_MUMPS"
@@ -31,15 +27,11 @@ if test -z "${R_UNO_NO_MUMPS}"; then
     RMUMPS_INC=`"${R_HOME}/bin/Rscript" -e 'cat(system.file("include", package="rmumps"))'`
     if test -n "${RMUMPS_INC}" && test -f "${RMUMPS_INC}/rmumps/rmumps_api.h"; then
         export MUMPS_R_INCLUDE_DIRS="${RMUMPS_INC}/rmumps"
-        RUNO_MUMPS_CPPFLAGS="-DUNO_RMUMPS_API"
-        echo "MUMPS headers (rmumps, versioned C interface): ${MUMPS_R_INCLUDE_DIRS}"
-    elif test -n "${RMUMPS_INC}" && test -f "${RMUMPS_INC}/dmumps_c.h"; then
-        export MUMPS_R_INCLUDE_DIRS="${RMUMPS_INC}"
         RUNO_MUMPS_CPPFLAGS=""
-        echo "MUMPS headers (rmumps, legacy dmumps_c): ${MUMPS_R_INCLUDE_DIRS}"
+        echo "MUMPS headers (rmumps, versioned C interface): ${MUMPS_R_INCLUDE_DIRS}"
     else
-        echo "rmumps headers not found (looked in '${RMUMPS_INC}')."
-        echo "Install 'rmumps' (>= 5.2.1-43), or set R_UNO_NO_MUMPS=1 to build without MUMPS."
+        echo "<rmumps/rmumps_api.h> not found (looked in '${RMUMPS_INC}')."
+        echo "Install 'rmumps' (>= 5.9.1-1), or set R_UNO_NO_MUMPS=1 to build without MUMPS."
         exit 1
     fi
 fi

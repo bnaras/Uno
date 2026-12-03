@@ -9,7 +9,7 @@
 ## @unopy example_hs015.py (current_uno_version)
 ## uno_version reports the linked Uno version
 expect_true(grepl("^[0-9]+\\.[0-9]+\\.[0-9]+$", uno_version()))
-expect_equal(uno_version(), "2.9.2")   # the bundled Uno (inst/uno submodule pin)
+expect_equal(uno_version(), "2.9.3")   # the bundled Uno (inst/uno submodule pin)
 
 ## @unopy NONE
 ## The status labels are generated from Uno_C_API.h at install time; the 2.9
@@ -33,8 +33,9 @@ expect_equal(opts$type[opts$name == "primal_tolerance"], "double")  # 2.9: no pl
 expect_equal(opts$type[opts$name == "preset"], "string")
 
 ## @unopy NONE
-## MUMPS is reached through rmumps; the version reported is rmumps' MUMPS
+## MUMPS is reached through rmumps (>= 5.9.1-1); the version reported is rmumps' MUMPS
 expect_true(grepl("^5\\.[0-9]+\\.[0-9]+$", uno_mumps_version()))
+expect_true(package_version(uno_mumps_version()) >= "5.9.1")
 
 ## @unopy NONE
 ## an invalid preset is rejected cleanly (Uno 2.9.2 validates preset names)
@@ -93,7 +94,7 @@ expect_equal(res_err$optimization_status, c(EVALUATION_ERROR = 3L))
 ## Everything below exercises the interior-point "ipopt" preset, whose KKT
 ## linear solver is MUMPS, reached at run time from 'rmumps' through the
 ## C-callables it registers (src/dmumps_shim.c: the versioned entry points of
-## <rmumps/rmumps_api.h> with rmumps >= 5.2.1-44, else the legacy "dmumps_c").
+## <rmumps/rmumps_api.h>, rmumps >= 5.9.1-1).
 ## That registry resolves on every platform, INCLUDING Windows, so these tests
 ## run everywhere. (Before the R_GetCCallable fix the Windows build was
 ## HiGHS-only and skipped this whole section, because the old R_FindSymbol
