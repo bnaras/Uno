@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">Uno</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.9.2-1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.9.3-1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -69,7 +69,7 @@ R analog of the <code>unopy</code> Python binding, and is intended as
 the nonlinear (DNLP) solver backend for <a href="https://cvxr.rbind.io" class="external-link">CVXR</a>.</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/uno_version.html">uno_version</a></span><span class="op">(</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] "2.9.2"</span></span></code></pre></div>
+<span><span class="co">#&gt; [1] "2.9.3"</span></span></code></pre></div>
 <p>Two solver paths are available, selected with the <code>preset</code>
 argument:</p>
 <ul>
@@ -81,9 +81,10 @@ reached at run time through the <a href="https://cran.r-project.org/package=rmum
 indefiniteness (nonconvex problems) through inertia correction.</li>
 <li>
 <strong><code>filtersqp</code></strong> — a filter SQP method whose
-QP subproblems are solved by <strong>HiGHS</strong> (built from source
-with this package). HiGHS solves <em>convex</em> QPs, so this preset is
-the right choice for convex problems.</li>
+QP subproblems are solved by <strong>HiGHS</strong>, reached at run time
+through the <a href="https://cran.r-project.org/package=highs" class="external-link">highs</a>
+package. HiGHS solves <em>convex</em> QPs, so this preset is the right
+choice for convex problems.</li>
 </ul>
 <p>We provide some examples to illustrate how the
 <strong>callbacks</strong> and their <strong>sparsity
@@ -587,15 +588,15 @@ error rather than being silently ignored. <code><a href="../reference/uno_option
 lists every option of the linked Uno with its declared type:</p>
 <div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fu"><a href="../reference/uno_options.html">uno_options</a></span><span class="op">(</span><span class="op">)</span>, <span class="fl">8</span><span class="op">)</span></span>
-<span><span class="co">#&gt;                                                  name    type</span></span>
-<span><span class="co">#&gt; 51                     acceptable_iteration_threshold integer</span></span>
-<span><span class="co">#&gt; 73              acceptable_objective_change_tolerance  double</span></span>
-<span><span class="co">#&gt; 81                               acceptable_tolerance  double</span></span>
-<span><span class="co">#&gt; 74      acceptable_unscaled_complementarity_tolerance  double</span></span>
-<span><span class="co">#&gt; 62 acceptable_unscaled_primal_infeasibility_tolerance  double</span></span>
-<span><span class="co">#&gt; 91         acceptable_unscaled_stationarity_tolerance  double</span></span>
-<span><span class="co">#&gt; 92                           armijo_decrease_fraction  double</span></span>
-<span><span class="co">#&gt; 93                                   armijo_tolerance  double</span></span></code></pre></div>
+<span><span class="co">#&gt;                                                   name    type</span></span>
+<span><span class="co">#&gt; 64                      acceptable_iteration_threshold integer</span></span>
+<span><span class="co">#&gt; 86               acceptable_objective_change_tolerance  double</span></span>
+<span><span class="co">#&gt; 94                                acceptable_tolerance  double</span></span>
+<span><span class="co">#&gt; 87       acceptable_unscaled_complementarity_tolerance  double</span></span>
+<span><span class="co">#&gt; 75  acceptable_unscaled_primal_infeasibility_tolerance  double</span></span>
+<span><span class="co">#&gt; 103         acceptable_unscaled_stationarity_tolerance  double</span></span>
+<span><span class="co">#&gt; 104                           armijo_decrease_fraction  double</span></span>
+<span><span class="co">#&gt; 105                                   armijo_tolerance  double</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="monitoring-and-early-termination">Monitoring and early termination<a class="anchor" aria-label="anchor" href="#monitoring-and-early-termination"></a>
@@ -682,7 +683,7 @@ argument list.</li>
 
 
     <footer><div class="pkgdown-footer-left">
-  <p>Developed by <a href="https://naras.su.domains" class="external-link">Balasubramanian Narasimhan</a>, <a href="https://cvanaret.wordpress.com/" class="external-link">Charlie Vanaret</a>.</p>
+  <p>Developed by <a href="https://naras.su.domains" class="external-link">Balasubramanian Narasimhan</a>, <a href="https://cvanaret.wordpress.com/" class="external-link">Charlie Vanaret</a>, Alexis Montoison.</p>
 </div>
 
 <div class="pkgdown-footer-right">

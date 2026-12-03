@@ -165,4 +165,4 @@ Ctrl-C stops the solve cleanly at the next iteration with
 restored afterwards. Uno resets \`SIGINT\` to the default action after
 the first Ctrl-C, so a second Ctrl-C before the solve returns terminates
 the R process. An interrupt that arrives inside a MUMPS factorization is
-caught by rmumps (version 5.2.1-44 or later) and reported the same way.
+caught by rmumps and reported the same way.

@@ -13,7 +13,7 @@ as the nonlinear (DNLP) solver backend for
 ``` r
 
 uno_version()
-#> [1] "2.9.2"
+#> [1] "2.9.3"
 ```
 
 Two solver paths are available, selected with the `preset` argument:
@@ -25,8 +25,10 @@ Two solver paths are available, selected with the `preset` argument:
   reports which MUMPS). It handles indefiniteness (nonconvex problems)
   through inertia correction.
 - **`filtersqp`** — a filter SQP method whose QP subproblems are solved
-  by **HiGHS** (built from source with this package). HiGHS solves
-  *convex* QPs, so this preset is the right choice for convex problems.
+  by **HiGHS**, reached at run time through the
+  [highs](https://cran.r-project.org/package=highs) package. HiGHS
+  solves *convex* QPs, so this preset is the right choice for convex
+  problems.
 
 We provide some examples to illustrate how the **callbacks** and their
 **sparsity structures** fit together.
@@ -495,15 +497,15 @@ lists every option of the linked Uno with its declared type:
 ``` r
 
 head(uno_options(), 8)
-#>                                                  name    type
-#> 51                     acceptable_iteration_threshold integer
-#> 73              acceptable_objective_change_tolerance  double
-#> 81                               acceptable_tolerance  double
-#> 74      acceptable_unscaled_complementarity_tolerance  double
-#> 62 acceptable_unscaled_primal_infeasibility_tolerance  double
-#> 91         acceptable_unscaled_stationarity_tolerance  double
-#> 92                           armijo_decrease_fraction  double
-#> 93                                   armijo_tolerance  double
+#>                                                   name    type
+#> 64                      acceptable_iteration_threshold integer
+#> 86               acceptable_objective_change_tolerance  double
+#> 94                                acceptable_tolerance  double
+#> 87       acceptable_unscaled_complementarity_tolerance  double
+#> 75  acceptable_unscaled_primal_infeasibility_tolerance  double
+#> 103         acceptable_unscaled_stationarity_tolerance  double
+#> 104                           armijo_decrease_fraction  double
+#> 105                                   armijo_tolerance  double
 ```
 
 ## Monitoring and early termination

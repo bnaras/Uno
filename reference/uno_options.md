@@ -20,14 +20,14 @@ sorted by name.
 ``` r
 opts <- uno_options()
 head(opts)
-#>                                name    type
-#> 5               BQPD_kmax_heuristic  string
-#> 32     LBFGS_max_skips_before_reset integer
-#> 97                        LP_solver  string
-#> 31         LSR1_pivot_max_magnitude  double
-#> 114           LS_backtracking_ratio  double
-#> 82  LS_scale_duals_with_step_length    bool
+#>                               name    type
+#> 6              BQPD_kmax_heuristic  string
+#> 35    LBFGS_max_skips_before_reset integer
+#> 46                       LP_solver  string
+#> 34        LSR1_pivot_max_magnitude  double
+#> 44           LS_backtracking_ratio  double
+#> 43 LS_scale_duals_with_step_length    bool
 opts[opts$name == "preset", ]
 #>      name   type
-#> 69 preset string
+#> 82 preset string
 ```

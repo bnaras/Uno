@@ -22,7 +22,7 @@
 
     <a class="navbar-brand me-2" href="index.html">Uno</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.9.2-1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.9.3-1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -57,7 +57,7 @@
 <p>We provide R bindings to <a href="https://github.com/cvanaret/Uno" class="external-link">Uno</a> (Unifying Nonlinear Optimization), a C++ solver for nonlinearly constrained optimization, via Uno’s C API. The interface allows you to describe a nonlinear program with R callbacks for objective, gradient, constraints, Jacobian and Lagrangian Hessian and Uno solves it. This is the R analog of the <code>unopy</code> Python binding, intended as the nonlinear (DNLP) solver backend for <a href="https://github.com/cvxgrp/CVXR" class="external-link">CVXR</a>.</p>
 <p>Two solver paths are provided:</p>
 <ul>
-<li>the <strong><code>filtersqp</code></strong> SQP preset, whose QP subproblems are solved by <strong>HiGHS</strong> (built from source with the package), and</li>
+<li>the <strong><code>filtersqp</code></strong> SQP preset, whose QP subproblems are solved by <strong>HiGHS</strong>, reached at run time through the <a href="https://cran.r-project.org/package=highs" class="external-link">highs</a> package, and</li>
 <li>the <strong><code>ipopt</code></strong> interior-point preset, whose KKT systems are solved by <strong>MUMPS</strong>, reached at run time through the <a href="https://cran.r-project.org/package=rmumps" class="external-link">rmumps</a> package (<code><a href="reference/uno_mumps_version.html">uno_mumps_version()</a></code> tells which MUMPS that is).</li>
 </ul>
 <div class="section level2">
@@ -67,7 +67,7 @@
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># install.packages("remotes")</span></span>
 <span><span class="fu">remotes</span><span class="fu">::</span><span class="fu">install_github</span><span class="op">(</span><span class="st">"bnaras/Uno"</span><span class="op">)</span></span></code></pre></div>
-<p>A C++17 compiler and CMake (&gt;= 3.16) are required for source builds as the package builds the underlying Uno and HiGHS from source. MUMPS comes from the <code>rmumps</code> dependency, so there is no separate MUMPS installation. A source build binds to the <code>rmumps</code> installed at the time: <code>rmumps</code> 5.2.1-44 or later through its versioned C interface (<code>rmumps</code> 5.9.1-1 brings MUMPS 5.9.1), <code>rmumps</code> 5.2.1-43 through the legacy <code>dmumps_c</code> entry point.</p>
+<p>A C++17 compiler and CMake (&gt;= 3.16) are required for source builds as the package builds the underlying Uno from source. HiGHS comes from the <code>highs</code> dependency (version 1.15.1-2 or later, which exports HiGHS’ C API to other packages) and MUMPS from the <code>rmumps</code> dependency, so there is no separate HiGHS or MUMPS installation and nothing of either is compiled here. MUMPS 5.9.1 is reached through the versioned C interface of <code>rmumps</code> 5.9.1-1 or later.</p>
 </div>
 <div class="section level2">
 <h2 id="quick-example">Quick example<a class="anchor" aria-label="anchor" href="#quick-example"></a>
@@ -112,7 +112,7 @@
 <div class="section level2">
 <h2 id="license">License<a class="anchor" aria-label="anchor" href="#license"></a>
 </h2>
-<p>MIT. The bundled Uno solver is Copyright Charlie Vanaret and contributors, and the bundled HiGHS solver Copyright the HiGHS authors, both MIT; see <code>inst/COPYRIGHTS</code> for every copyright holder of bundled code.</p>
+<p>MIT. The bundled Uno solver is Copyright Charlie Vanaret and contributors, also MIT; see <code>inst/COPYRIGHTS</code> for every copyright holder of bundled code. HiGHS and MUMPS are not bundled; they come from the <code>highs</code> and <code>rmumps</code> packages.</p>
 </div>
 </div>
   </main><aside class="col-md-3"><div class="links">
@@ -147,6 +147,7 @@
 <a href="https://naras.su.domains" class="external-link">Balasubramanian Narasimhan</a> <br><small class="roles"> Author, maintainer, copyright holder </small>   </li>
 <li>
 <a href="https://cvanaret.wordpress.com/" class="external-link">Charlie Vanaret</a> <br><small class="roles"> Author, copyright holder </small>   </li>
+<li>Alexis Montoison <br><small class="roles"> Author, copyright holder </small>   </li>
 <li><a href="authors.html">More about authors...</a></li>
 </ul>
 </div>
@@ -165,7 +166,7 @@
 
 
     <footer><div class="pkgdown-footer-left">
-  <p>Developed by <a href="https://naras.su.domains" class="external-link">Balasubramanian Narasimhan</a>, <a href="https://cvanaret.wordpress.com/" class="external-link">Charlie Vanaret</a>.</p>
+  <p>Developed by <a href="https://naras.su.domains" class="external-link">Balasubramanian Narasimhan</a>, <a href="https://cvanaret.wordpress.com/" class="external-link">Charlie Vanaret</a>, Alexis Montoison.</p>
 </div>
 
 <div class="pkgdown-footer-right">

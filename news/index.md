@@ -1,6 +1,68 @@
 # Changelog
 
+## Uno 2.9.3-1
+
+- Updated the bundled Uno C++ solver from 2.9.2 to upstream release
+  2.9.3: more robust interior-point and SQP methods (dynamic bound
+  relaxation, an IPOPT-style watchdog in the line search), iterative
+  refinement with an adaptive pivoting tolerance in MUMPS, and automatic
+  condensation of Newton systems. The C API is unchanged, except that
+  bounds of magnitude 1e20 or more now count as infinite. The new option
+  `dump_kkt_path` names a directory to which the KKT systems are written
+  in MatrixMarket format; nothing is written unless it is set. The R
+  patch set was rebased onto v2.9.3.
+
+- `rmumps` (\>= 5.9.1-1) is now required. MUMPS 5.9.1 is always reached
+  through its versioned C interface; the binding to the legacy
+  `dmumps_c` entry point of `rmumps` 5.2.1-43 is removed.
+
+- `Authors@R` now credits everyone in the credits of Uno’s README. Sven
+  Leyffer, Oscar Dowson, Alasdair Gray, Ping He, Marcel Jacobse, Arnav
+  Kapoor, Rujia Liu, Stefano Lovato and Silvio Traversaro are added as
+  contributors. Alexis Montoison, who develops and maintains Uno’s
+  interfaces, is now an author.
+
+- Build: Uno’s CMake no longer looks for optional system libraries (HSL,
+  BQPD, SPRAL, METIS, AMPL, a system HiGHS or MUMPS). The package links
+  none of them, so a stray copy on the build machine left unresolved
+  symbols in the package library.
+
+## Uno 2.9.2-2
+
+CRAN release: 2026-11-12
+
+- HiGHS is no longer bundled. The SQP presets reach HiGHS at run time
+  through the `highs` package (\>= 1.15.1-2), which exports HiGHS’ C API
+  to other packages, the way MUMPS is reached through `rmumps`: Uno’s
+  HiGHS backend now speaks the C API and is compiled against the header
+  `highs` installs; nothing of HiGHS is compiled or linked here. The
+  source package shrinks from 2.6 MB to 0.6 MB and the installed library
+  from 5.8 MB to 1.7 MB, installation is faster, and the package no
+  longer carries a copy of a solver CRAN already ships. The HiGHS
+  development team leaves `Authors@R` accordingly. `highs` is an
+  `Imports` dependency.
+
+- This also fixes the installation failure on musl-based Linux
+  (e.g. Alpine) that CRAN’s additional checks reported for 2.9.2-1: it
+  was in the bundled HiGHS’s console-output plumbing, which is gone with
+  the bundle.
+
+- The HiGHS instances behind the SQP presets are pooled for the session
+  and reused instead of being created and destroyed per solve. In HiGHS
+  1.12 through 1.15.1 the C API’s `Highs_destroy` also tears down HiGHS’
+  worker thread pool, which crashes R on Windows after the first solve
+  and costs every other platform a pool restart per solve (removed
+  upstream in ERGO-Code/HiGHS#3141, not yet released). Small SQP solves
+  are faster than with the bundled HiGHS as a result.
+
+- Build: the `-DUSE_OPENMP=OFF` setting is kept, with its reason
+  corrected: Uno’s own sources use no OpenMP; the option only adds an
+  OpenMP requirement for a system MUMPS or SPRAL, neither of which the R
+  build uses.
+
 ## Uno 2.9.2-1
+
+CRAN release: 2026-10-30
 
 - Updated the bundled Uno C++ solver from 2.7.4 to upstream release
   2.9.2. Uno 2.9 adds the `auto` preset (chosen by problem size),

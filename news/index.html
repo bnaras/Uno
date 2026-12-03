@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">Uno</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.9.2-1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.9.3-1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -33,7 +33,21 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="2.9.2-1" id="uno-292-1">Uno 2.9.2-1<a class="anchor" aria-label="anchor" href="#uno-292-1"></a></h2>
+<h2 class="pkg-version" data-toc-text="2.9.3-1" id="uno-293-1">Uno 2.9.3-1<a class="anchor" aria-label="anchor" href="#uno-293-1"></a></h2>
+<ul><li><p>Updated the bundled Uno C++ solver from 2.9.2 to upstream release 2.9.3: more robust interior-point and SQP methods (dynamic bound relaxation, an IPOPT-style watchdog in the line search), iterative refinement with an adaptive pivoting tolerance in MUMPS, and automatic condensation of Newton systems. The C API is unchanged, except that bounds of magnitude 1e20 or more now count as infinite. The new option <code>dump_kkt_path</code> names a directory to which the KKT systems are written in MatrixMarket format; nothing is written unless it is set. The R patch set was rebased onto v2.9.3.</p></li>
+<li><p><code>rmumps</code> (&gt;= 5.9.1-1) is now required. MUMPS 5.9.1 is always reached through its versioned C interface; the binding to the legacy <code>dmumps_c</code> entry point of <code>rmumps</code> 5.2.1-43 is removed.</p></li>
+<li><p><code>Authors@R</code> now credits everyone in the credits of Uno’s README. Sven Leyffer, Oscar Dowson, Alasdair Gray, Ping He, Marcel Jacobse, Arnav Kapoor, Rujia Liu, Stefano Lovato and Silvio Traversaro are added as contributors. Alexis Montoison, who develops and maintains Uno’s interfaces, is now an author.</p></li>
+<li><p>Build: Uno’s CMake no longer looks for optional system libraries (HSL, BQPD, SPRAL, METIS, AMPL, a system HiGHS or MUMPS). The package links none of them, so a stray copy on the build machine left unresolved symbols in the package library.</p></li>
+</ul></div>
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="2.9.2-2" id="uno-292-2">Uno 2.9.2-2<a class="anchor" aria-label="anchor" href="#uno-292-2"></a></h2><p class="text-muted">CRAN release: 2026-11-12</p>
+<ul><li><p>HiGHS is no longer bundled. The SQP presets reach HiGHS at run time through the <code>highs</code> package (&gt;= 1.15.1-2), which exports HiGHS’ C API to other packages, the way MUMPS is reached through <code>rmumps</code>: Uno’s HiGHS backend now speaks the C API and is compiled against the header <code>highs</code> installs; nothing of HiGHS is compiled or linked here. The source package shrinks from 2.6 MB to 0.6 MB and the installed library from 5.8 MB to 1.7 MB, installation is faster, and the package no longer carries a copy of a solver CRAN already ships. The HiGHS development team leaves <code>Authors@R</code> accordingly. <code>highs</code> is an <code>Imports</code> dependency.</p></li>
+<li><p>This also fixes the installation failure on musl-based Linux (e.g. Alpine) that CRAN’s additional checks reported for 2.9.2-1: it was in the bundled HiGHS’s console-output plumbing, which is gone with the bundle.</p></li>
+<li><p>The HiGHS instances behind the SQP presets are pooled for the session and reused instead of being created and destroyed per solve. In HiGHS 1.12 through 1.15.1 the C API’s <code>Highs_destroy</code> also tears down HiGHS’ worker thread pool, which crashes R on Windows after the first solve and costs every other platform a pool restart per solve (removed upstream in ERGO-Code/HiGHS#3141, not yet released). Small SQP solves are faster than with the bundled HiGHS as a result.</p></li>
+<li><p>Build: the <code>-DUSE_OPENMP=OFF</code> setting is kept, with its reason corrected: Uno’s own sources use no OpenMP; the option only adds an OpenMP requirement for a system MUMPS or SPRAL, neither of which the R build uses.</p></li>
+</ul></div>
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="2.9.2-1" id="uno-292-1">Uno 2.9.2-1<a class="anchor" aria-label="anchor" href="#uno-292-1"></a></h2><p class="text-muted">CRAN release: 2026-10-30</p>
 <ul><li><p>Updated the bundled Uno C++ solver from 2.7.4 to upstream release 2.9.2. Uno 2.9 adds the <code>auto</code> preset (chosen by problem size), function scaling for all methods, a Ctrl-C handler that stops a solve cleanly with the new <code>USER_INTERRUPTION</code> status, and two solution statuses: <code>DIVERGING_ITERATE</code> and <code>UNBOUNDED_OBJECTIVE</code> (which replaces <code>UNBOUNDED</code>). The R-packaging patch set was rebased onto v2.9.2.</p></li>
 <li><p>Updated the bundled HiGHS from 1.14.0 to 1.15.1, the version in the CRAN <code>highs</code> package, with two upstream fixes not yet in a HiGHS release: ERGO-Code/HiGHS#3430 (uninitialized <code>bool</code> members, reported by UBSAN on every QP solve) and <a href="https://github.com/bnaras/Uno/issues/3472" class="external-link">#3472</a> (a container overflow in presolve, reported by AddressSanitizer), the latter moved to its 1.15.1 location. HiGHS’s <code>extern/</code> extras library is not built: it serves only the HiPO solver, which is off.</p></li>
 <li><p>The status labels <code><a href="../reference/uno_solve.html">uno_solve()</a></code> returns are now generated from Uno’s C API header at install time, so they follow the bundled Uno exactly; <code><a href="../reference/uno_status_labels.html">uno_status_labels()</a></code> lists them.</p></li>
@@ -71,7 +85,7 @@
 
 
     <footer><div class="pkgdown-footer-left">
-  <p>Developed by <a href="https://naras.su.domains" class="external-link">Balasubramanian Narasimhan</a>, <a href="https://cvanaret.wordpress.com/" class="external-link">Charlie Vanaret</a>.</p>
+  <p>Developed by <a href="https://naras.su.domains" class="external-link">Balasubramanian Narasimhan</a>, <a href="https://cvanaret.wordpress.com/" class="external-link">Charlie Vanaret</a>, Alexis Montoison.</p>
 </div>
 
 <div class="pkgdown-footer-right">

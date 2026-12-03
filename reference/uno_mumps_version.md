@@ -18,5 +18,5 @@ A character scalar such as \`"5.9.1"\`, or \`NA_character\_\`.
 
 ``` r
 uno_mumps_version()
-#> [1] "5.2.1"
+#> [1] "5.9.1"
 ```
